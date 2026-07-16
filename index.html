@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banking Loan Calculator & Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Interactive Loan Calculator</h1>
+      <p>Estimate your monthly payments and see your annual amortization breakdown.</p>
+    </header>
+
+    <main class="dashboard-grid">
+      <!-- Left Panel: User Controls -->
+      <section class="card controls-card">
+        <h2>Loan Parameters</h2>
+        
+        <div class="input-group">
+          <div class="label-row">
+            <label for="loanAmount">Loan Amount ($)</label>
+            <input type="number" id="loanAmount" value="250000" min="1000" max="2000000" step="1000">
+          </div>
+          <input type="range" id="loanAmountRange" min="1000" max="2000000" step="5000" value="250000">
+        </div>
+
+        <div class="input-group">
+          <div class="label-row">
+            <label for="interestRate">Annual Interest Rate (%)</label>
+            <input type="number" id="interestRate" value="5.5" min="0.1" max="25" step="0.1">
+          </div>
+          <input type="range" id="interestRateRange" min="0.1" max="25" step="0.05" value="5.5">
+        </div>
+
+        <div class="input-group">
+          <div class="label-row">
+            <label for="loanTerm">Loan Term</label>
+            <span id="term-display" class="badge">30 Years</span>
+          </div>
+          <input type="range" id="loanTerm" min="1" max="40" step="1" value="30">
+        </div>
+      </section>
+
+      <!-- Right Panel: KPI Summary Metrics -->
+      <section class="metrics-grid">
+        <div class="card metric-card primary">
+          <h3>Estimated Monthly Payment</h3>
+          <p id="monthly-payment-val" class="metric-value">$0.00</p>
+        </div>
+        <div class="card metric-card">
+          <h3>Total Principal</h3>
+          <p id="total-principal-val" class="metric-value small">$0.00</p>
+        </div>
+        <div class="card metric-card">
+          <h3>Total Interest Paid</h3>
+          <p id="total-interest-val" class="metric-value small">$0.00</p>
+        </div>
+        <div class="card metric-card">
+          <h3>Total Cost of Loan</h3>
+          <p id="total-cost-val" class="metric-value small">$0.00</p>
+        </div>
+      </section>
+
+      <!-- Bottom Left Panel: Chart & Visual Ratios -->
+      <section class="card breakdown-card">
+        <h2>Payment Composition Breakdown</h2>
+        <div class="ratio-bar-wrapper">
+          <div class="ratio-bar">
+            <div id="ratio-principal" class="bar-segment principal" style="width: 50%;"></div>
+            <div id="ratio-interest" class="bar-segment interest" style="width: 50%;"></div>
+          </div>
+          <div class="legend">
+            <div class="legend-item">
+              <span class="dot principal"></span> Principal (<span id="principal-pct">50%</span>)
+            </div>
+            <div class="legend-item">
+              <span class="dot interest"></span> Interest (<span id="interest-pct">50%</span>)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Right Panel: Amortization Schedule Data Table -->
+      <section class="card schedule-card">
+        <h2>Annual Amortization Schedule</h2>
+        <div class="table-scroll-container">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Timeline</th>
+                <th>Principal Paid</th>
+                <th>Interest Paid</th>
+                <th>Remaining Balance</th>
+              </tr>
+            </thead>
+            <tbody id="amortization-tbody">
+              <!-- Dynamically populated rows -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Note the browser loads the compiled JS file from the "dist" directory -->
+  <script type="module" src="dist/app.js"></script>
+</body>
+</html>
